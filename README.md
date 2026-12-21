@@ -1,27 +1,100 @@
 # Job Application Tracker
 
-A MERN application for saving job applications, updating their status, and filtering the application list.
+A MERN web application for keeping track of job applications in one place. Users can save application details, update their progress, and filter the list by status.
 
-## Run locally
+## Features
 
-### Backend
+- Add a company name, job title, application date, status, and optional notes.
+- Load saved applications automatically when the page opens.
+- Update an application's status to Applied, Interview, Offer, or Rejected.
+- Filter applications by status or view all applications.
+- Confirm before deleting an application.
+- Display an error message when the backend is unavailable.
 
-1. Open a terminal in the `backend` folder.
-2. Run `npm install`.
-3. Create a `.env` file with your MongoDB connection string and `PORT=5001`.
-4. Run `node index.js`.
+## Technologies
 
-### Frontend
+| Layer | Technology |
+| Frontend | React, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
 
-1. Open a second terminal in the `frontend` folder.
-2. Run `npm install`, then `npm run dev`.
-3. Open the local URL shown in the terminal.
+## Application architecture
 
-## Code0 usage
+React frontend → Express API → Mongoose → MongoDB Atlas
 
-### Backend error handling
+The frontend sends HTTP requests to the Express API. The backend handles the requests and uses Mongoose to read and write application records in MongoDB.
 
-- **Task:** Show a clear message when the backend is unavailable.
-- **What Code0 did:** Updated the frontend to display an error when it could not reach the backend.
-- **Manual test:** Stopped the backend and refreshed the tracker. The page displayed “Could not reach the backend. Make sure the server is running.”
-- **Result:** Restarted the backend and refreshed the page. Both saved applications appeared again.
+## Setup and installation
+
+### Prerequisites
+
+- Node.js and npm
+- A MongoDB database and connection string
+
+### 1. Set up the backend
+
+From the project root, run:
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `backend`. Add `PORT=5001` and the MongoDB connection string using the environment variable name referenced in `backend/index.js`.
+
+Keep `.env` private. Do not commit it to Git.
+
+Start the backend:
+
+```bash
+node index.js
+```
+
+### 2. Set up the frontend
+
+Open a second terminal in the project root and run:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal, usually `http://localhost:5173/`. Keep both terminals running.
+
+## Testing
+
+- Created and retrieved an application through the API.
+- Updated an application's status and deleted a test application.
+- Stopped the backend and refreshed the tracker. The page displayed a connection error.
+- Restarted the backend and refreshed the tracker. Both saved applications appeared again.
+
+## Known limitations
+
+- After saving an application, users can change its status but cannot edit the company name, job title, date, or notes.
+- The frontend uses a local API URL on port 5001.
+
+## Screenshots
+
+![Job Application Tracker dashboard](screenshots/tracker.png)
+
+
+## AI development experience — Code0
+
+### 1. Filter applications by status
+
+- **How Code0 helped:** Assisted with the status filter in the React interface.
+- **Independent verification:** [Record which statuses you tested and what appeared.]
+- **Outcome:** [Record whether the list showed only matching applications.]
+
+### 2. Load saved applications automatically
+
+- **How Code0 helped:** Assisted with loading applications when the React component first rendered.
+- **Independent verification:** [Record what happened when you refreshed the page.]
+- **Outcome:** [Record whether saved applications appeared without clicking Load applications.]
+
+### 3. Handle an unavailable backend
+
+- **How Code0 helped:** Updated the frontend to display a clear message when it could not reach the backend.
+- **Independent verification:** I stopped the backend and refreshed the tracker. I then restarted the backend and refreshed again.
+- **Outcome:** The page displayed “Could not reach the backend. Make sure the server is running.” After the restart, both saved applications appeared.
