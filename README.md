@@ -84,14 +84,14 @@ Open the local URL shown in the terminal, usually `http://localhost:5173/`. Keep
 ### 1. Filter applications by status
 
 - **How Code0 helped:** Assisted with the status filter in the React interface.
-- **Independent verification:** [Record which statuses you tested and what appeared.]
-- **Outcome:** [Record whether the list showed only matching applications.]
+- **Independent verification:** I created a sample application for Oasis Infobyte and changed its status to Interview using the backend API.
+- **Outcome:** The API returned the updated status. I still need to verify that the Interview filter shows only matching applications.
 
 ### 2. Load saved applications automatically
 
 - **How Code0 helped:** Assisted with loading applications when the React component first rendered.
-- **Independent verification:** [Record what happened when you refreshed the page.]
-- **Outcome:** [Record whether saved applications appeared without clicking Load applications.]
+- **Independent verification:** I refreshed the tracker after restarting the backend.
+- **Outcome:** Both saved applications appeared without clicking Load applications.
 
 ### 3. Handle an unavailable backend
 
